@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
@@ -44,7 +44,7 @@ def notify(**kwargs):
 default_args = {
     "owner" : "Dhanush Dayanand",
     "email" : "ddayanand@tesla.com",
-    "start_date" : datetime(2026, 7, 15, tzinfo="Europe/Berlin"),
+    "start_date" : datetime(2026, 7, 15, tzinfo=timezone.utc),
     "email_on_failure" : True,
     "email_on_retry" : False,
     "retries" : 2,
