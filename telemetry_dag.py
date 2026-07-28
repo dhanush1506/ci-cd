@@ -26,7 +26,7 @@ def extract(**kwargs):
 def transform(**kwargs):
     exec_date = kwargs["ds"]
     df_trans = pd.read_parquet(f"data/raw/date={exec_date}/data.parquet")
-    df_trans_avg = df_trans.groupby(["vehicle_id"]).mean("battery_temp")
+    df_trans_avg = df_trans.groupby(["vehicle_id"])[["battery_temp"]].mean()
     os.makedirs(f"data/processed/date={exec_date}", exist_ok=True)
     df_trans_avg.to_parquet(f"data/processed/date={exec_date}/data.parquet")
 
