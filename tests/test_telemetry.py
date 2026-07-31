@@ -27,3 +27,9 @@ def test_transform_output_has_correct_columns(tmp_path, monkeypatch):
     df = pd.read_parquet("data/processed/date=2026-07-25/data.parquet")
     assert "battery_temp" in df.columns
     assert "vehicle_id" in df.index.names or "vehicle_id" in df.columns
+    
+def test_extract_row_count(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    extract(ds="2026-07-25")
+    df =  pd.read_parquet("data/raw/date=2026-07-25/data.parquet")
+    assert len(df) == 3
