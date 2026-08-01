@@ -33,3 +33,5 @@ def test_extract_row_count(tmp_path, monkeypatch):
     extract(ds="2026-07-25")
     df =  pd.read_parquet("data/raw/date=2026-07-25/data.parquet")
     assert len(df) == 3
+    
+    
