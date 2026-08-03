@@ -29,7 +29,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pandas pyarrow pytest ruff
+          pip install -r requirements.txt
       
       - name: Print secret (masked)
         run: echo "Secret is ${{secrets.MY_SECRET_KEY}}"
@@ -39,3 +39,24 @@ jobs:
 
       - name: Run tests
         run: pytest tests/ -v
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      
+      - name: Deploy DAG to S3
+        run: |
+          aws s3 cp telemetry_dag.py s3://dhanush-learning-pipeline/dags/telemetry_dag.py
+          echo "DAG deployed successfully"
